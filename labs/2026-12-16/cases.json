@@ -1,0 +1,26 @@
+[
+  {
+    "input": "order_id,amount\nA,12.20\nB,8\n\norder_id,amount\nA,12.10\nC,5",
+    "expected": "order_id,status,sales,payout,delta\nA,mismatch,12.20,12.10,0.10\nB,missing_payout,8.00,0.00,8.00\nC,missing_sale,0.00,5.00,-5.00"
+  },
+  {
+    "input": "order_id,amount\r\nx,0.30\r\n\r\norder_id,amount\r\nx,0.10\r\nx,0.20",
+    "expected": "order_id,status,sales,payout,delta"
+  },
+  {
+    "input": "order_id,amount\nx,7\nx,-2\n\norder_id,amount\nx,5",
+    "expected": "order_id,status,sales,payout,delta"
+  },
+  {
+    "input": "order_id,amount\nx,7.008\n\norder_id,amount\nx,5",
+    "expected": "ERROR: invalid CSV or amount"
+  },
+  {
+    "input": "order_id,amount\nx,4",
+    "expected": "ERROR: expected two tables"
+  },
+  {
+    "input": "order_id,amount\nX,0\n\norder_id,amount",
+    "expected": "order_id,status,sales,payout,delta\nX,missing_payout,0.00,0.00,0.00"
+  }
+]
