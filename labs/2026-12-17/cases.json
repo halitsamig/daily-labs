@@ -1,0 +1,26 @@
+[
+  {
+    "input": " Plot ID ,plot-id,Soil pH",
+    "expected": "{\"headers\":[\"plot_id\",\"plot_id\",\"soil_ph\"],\"duplicates\":{\"plot_id\":[1,2]}}"
+  },
+  {
+    "input": "\"Region, Zone\",ＳＫＵ\n",
+    "expected": "{\"headers\":[\"region_zone\",\"sku\"],\"duplicates\":{}}"
+  },
+  {
+    "input": ",Column 1,##",
+    "expected": "{\"headers\":[\"column_1\",\"column_1\",\"column_3\"],\"duplicates\":{\"column_1\":[1,2]}}"
+  },
+  {
+    "input": "",
+    "expected": "{\"error\":\"Missing CSV header\"}"
+  },
+  {
+    "input": "A,B\nC,D",
+    "expected": "{\"error\":\"Expected one CSV header record\"}"
+  },
+  {
+    "input": "\"Unclosed",
+    "expected": "{\"error\":\"Invalid CSV\"}"
+  }
+]
