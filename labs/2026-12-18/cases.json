@@ -1,0 +1,26 @@
+[
+  {
+    "input": "0 4 8 16",
+    "expected": "Token | Pixels | Rem\n--space-0 | 0px | 0rem\n--space-1 | 4px | 0.25rem\n--space-2 | 8px | 0.5rem\n--space-3 | 16px | 1rem"
+  },
+  {
+    "input": "24px, 8, 8.00px, 12px",
+    "expected": "Token | Pixels | Rem\n--space-0 | 8px | 0.5rem\n--space-1 | 12px | 0.75rem\n--space-2 | 24px | 1.5rem"
+  },
+  {
+    "input": "0.5px 1.25px",
+    "expected": "Token | Pixels | Rem\n--space-0 | 0.5px | 0.03125rem\n--space-1 | 1.25px | 0.078125rem"
+  },
+  {
+    "input": "",
+    "expected": "Token | Pixels | Rem"
+  },
+  {
+    "input": "4 -8 16",
+    "expected": "Invalid spacing value: -8"
+  },
+  {
+    "input": "0.0001px",
+    "expected": "Token | Pixels | Rem\n--space-0 | 0.0001px | 0.00000625rem"
+  }
+]
